@@ -7,10 +7,10 @@ export const siteConfig = {
   tagline: "Still moments. Moving stories.",
 
   // WhatsApp number: international format, digits only, NO plus sign or spaces.
-  // Nigerian example: 08012345678 becomes 2348012345678
-  whatsappNumber: "234XXXXXXXXXX", // PLACEHOLDER
+  // Nigerian example: 09095173251 becomes 2349095173251
+  whatsappNumber: "2349095173251",
 
-  email: "hello@your-domain.com", // PLACEHOLDER
+  email: "hybrid.crtv@gmail.com",
 
   social: {
     instagram: "https://instagram.com/YOUR_HANDLE", // PLACEHOLDER
