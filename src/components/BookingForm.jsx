@@ -56,9 +56,9 @@ function summary(f) {
   const cov = calcCoverage(f.startTime, f.stopTime);
   const timeRange = f.startTime && f.stopTime ? `${formatTime(f.startTime)} – ${formatTime(f.stopTime)}` : "";
   return [
-    { title: "Your details", step: 0, rows: [["Name", f.name], ["Email", f.email], ["WhatsApp / phone", f.phone], ["Brand / company", f.brand], ["Instagram", f.instagram]] },
-    { title: "What you need", step: 1, rows: [["Services", f.services.map(svcName).join(", ")], ["Project description", f.projectDesc]] },
-    { title: "Shoot details", step: 2, rows: [
+    { title: "Your details", outTitle: "Client's details", step: 0, rows: [["Name", f.name], ["Email", f.email], ["WhatsApp / phone", f.phone], ["Brand / company", f.brand], ["Instagram", f.instagram]] },
+    { title: "What you need", outTitle: "Project needs", step: 1, rows: [["Services", f.services.map(svcName).join(", ")], ["Project description", f.projectDesc]] },
+    { title: "Shoot details", outTitle: "Shoot details", step: 2, rows: [
       ["Preferred date", formatDateReadable(f.date)],
       ["Alternative date", formatDateReadable(f.altDate)],
       ["Shoot time", timeRange],
@@ -69,8 +69,8 @@ function summary(f) {
       ["Indoor / outdoor", f.setting],
       ...(showModel(f) ? [["Number of models / subjects", f.subjects], ["Model details", f.modelDetails], ["Outfits planned", f.outfits], ["Clothing pieces and styling", f.styling]] : []),
     ] },
-    { title: "Creative direction", step: 3, rows: [["Goal of the shoot", f.goal], ["Concept / story", f.concept], ["Mood / aesthetic", f.mood], ["References / links", f.refs], ["Colours, locations, props, styling", f.details], ["Specific shots or moments", f.shots]] },
-    { title: "Deliverables and budget", step: 4, rows: [["Deliverables", f.deliverables.join(", ")], ["Expected number of photos / videos", f.qty], ["Video format / platform", f.format], ["Delivery timeline", f.timeline], ["Budget (NGN)", f.budget], ["Additional requirements", f.extra]] },
+    { title: "Creative direction", outTitle: "Creative direction", step: 3, rows: [["Goal of the shoot", f.goal], ["Concept / story", f.concept], ["Mood / aesthetic", f.mood], ["References / links", f.refs], ["Colours, locations, props, styling", f.details], ["Specific shots or moments", f.shots]] },
+    { title: "Deliverables and budget", outTitle: "Deliverables and budget", step: 4, rows: [["Deliverables", f.deliverables.join(", ")], ["Expected number of photos / videos", f.qty], ["Video format / platform", f.format], ["Delivery timeline", f.timeline], ["Budget (NGN)", f.budget], ["Additional requirements", f.extra]] },
   ];
 }
 
@@ -78,7 +78,7 @@ function buildMessage(f) {
   const out = ["*HYBRID.VLT: BOOKING ENQUIRY*", "(Enquiry only. Dates are subject to availability and confirmation.)"];
   summary(f).forEach((s) => {
     const rows = s.rows.filter(([, v]) => v);
-    if (rows.length) { out.push("", `*${s.title.toUpperCase()}*`); rows.forEach(([l, v]) => out.push(`${l}: ${v}`)); }
+    if (rows.length) { out.push("", `*${(s.outTitle || s.title).toUpperCase()}*`); rows.forEach(([l, v]) => out.push(`${l}: ${v}`)); }
   });
   return out.join("\n");
 }
@@ -173,7 +173,7 @@ export default function BookingForm({ preset }) {
         body: JSON.stringify({
           client: { name: f.name, email: f.email, phone: f.phone },
           preferredDate: formatDateReadable(f.date) || f.date,
-          sections: sections.map(({ title, rows }) => ({ title, rows: rows.filter(([, v]) => v) })),
+          sections: sections.map(({ title, outTitle, rows }) => ({ title: outTitle || title, rows: rows.filter(([, v]) => v) })),
           message: messageText,
         }),
       });
